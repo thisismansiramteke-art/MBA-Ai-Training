@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitMeal | Business Intelligence Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#182230;--muted:#667085;--line:#e4e7ec;--green:#167a63;--mint:#e7f4ef;--red:#c2413b;--amber:#b7791f;--navy:#1d3557}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}
+header{background:linear-gradient(115deg,#102a43,#176b5b);color:#fff;padding:30px clamp(18px,4vw,58px) 26px}
+.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{margin:8px 0 5px;font-size:clamp(28px,4vw,42px);letter-spacing:-.04em}
+.sub{opacity:.85;font-size:14px;max-width:900px;line-height:1.5}
+.headerrow{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.tag{display:inline-flex;padding:7px 11px;border:1px solid #ffffff55;border-radius:30px;font-size:12px;margin-top:12px}
+main{max-width:1500px;margin:auto;padding:22px clamp(14px,3vw,40px) 50px}
+.notice{background:#fff8e8;border:1px solid #f2d59a;color:#704d12;border-radius:12px;padding:12px 15px;font-size:12px;line-height:1.5;margin-bottom:18px}
+.section-title{font-size:18px;margin:28px 0 12px;letter-spacing:-.02em}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 2px 7px #18223008}
+.kpi-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi-value{font-size:clamp(21px,2.2vw,29px);font-weight:750;letter-spacing:-.04em;margin:8px 0 4px}
+.kpi-note{font-size:11px;color:var(--muted);line-height:1.4}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chart{min-height:310px}
+.chart h3,.card h3{font-size:14px;margin:0 0 4px}
+.chart .hint{font-size:11px;color:var(--muted);margin-bottom:8px}
+.plot{width:100%;height:270px}
+.insights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.insight{border-left:3px solid var(--green);padding:11px 13px;background:#f8fbfa;border-radius:0 10px 10px 0;font-size:13px;line-height:1.5}
+.insight.warn{border-left-color:var(--red);background:#fff8f7}
+.insight strong{display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:4px 8px;border-radius:30px;font-size:10px;font-weight:700;background:var(--mint);color:var(--green)}
+.pill.red{background:#fdecea;color:var(--red)}
+.small{font-size:11px;color:var(--muted);line-height:1.5}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+select{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+footer{padding:18px 0 0;color:var(--muted);font-size:11px;border-top:1px solid var(--line);margin-top:28px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.grid2,.grid3,.insights{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.plot{height:250px}}
+@media print{body{background:white}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact}.notice{print-color-adjust:exact}}
+</style></head><body>
+<header><div class="headerrow"><div><div class="eyebrow">Founder / CEO / Investor view</div><h1>FitMeal Business Intelligence</h1>
+<div class="sub">A complete view of customer acquisition, retention, experience, menu performance and the 12-month financial plan. Pilot actuals and forecast figures are deliberately separated.</div>
+<div class="tag">Pilot: Months 1–3 &nbsp;·&nbsp; Forecast: 12 months &nbsp;·&nbsp; Pune / Baner cloud kitchen</div></div>
+<div class="tag">Synthetic classroom dataset · Not audited company actuals</div></div></header>
+<main>
+<div class="notice"><strong>Data interpretation:</strong> The uploaded file is an Excel workbook carrying a .csv filename. Its README states that the figures are synthetic and illustrative for classroom use, not real company data. Market and competitor estimates require independent verification. Pilot actuals are based on the workbook’s customer, billing, feedback and channel tabs; the 12-month figures are a separate model projection.</div>
+<h2 class="section-title">Executive snapshot · Pilot actuals (M1–M3)</h2>
+<div class="kpis" id="kpis">
+<div class="card"><div class="kpi-label">Customers acquired</div><div class="kpi-value">46</div><div class="kpi-note">Plan: 72 · 36.1% below plan</div></div>
+<div class="card"><div class="kpi-label">Active at end M3</div><div class="kpi-value">39</div><div class="kpi-note">84.8% of acquired cohort still active</div></div>
+<div class="card"><div class="kpi-label">Revenue collected</div><div class="kpi-value">₹3.82L</div><div class="kpi-note">Plan: ₹7.72L · 50.6% below plan</div></div>
+<div class="card"><div class="kpi-label">Cumulative churn</div><div class="kpi-value">15.2%</div><div class="kpi-note">7 customers churned by end M3</div></div>
+<div class="card"><div class="kpi-label">Net Promoter Score</div><div class="kpi-value">−30</div><div class="kpi-note">30 responses · detractors exceed promoters</div></div>
+<div class="card"><div class="kpi-label">All-in CAC</div><div class="kpi-value">₹2,754</div><div class="kpi-note">Plan: ₹2,425 · 13.6% above plan</div></div>
+</div>
+<h2 class="section-title">1 · Growth and financial performance</h2>
+<div class="grid2">
+<div class="card chart"><h3>New customers: actual vs plan</h3><div class="hint">Pilot acquisition volume by month</div><div id="customersChart" class="plot"></div></div>
+<div class="card chart"><h3>Revenue collected: actual vs plan</h3><div class="hint">Pilot revenue; INR</div><div id="revenueChart" class="plot"></div></div>
+<div class="card chart"><h3>12-month financial trajectory</h3><div class="hint">Forecast model, not pilot actuals · INR lakh</div><div id="financialChart" class="plot"></div></div>
+<div class="card chart"><h3>Closing cash and active customers</h3><div class="hint">12-month forecast</div><div id="cashChart" class="plot"></div></div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="card"><h3>Financial reading</h3><div class="insights" style="margin-top:12px">
+<div class="insight"><strong>Forecast EBITDA turns positive in M5</strong>Monthly EBITDA is forecast to move from losses in M1–M4 to ₹37.1k in M5.</div>
+<div class="insight"><strong>Year-end cash forecast: ₹21.55L</strong>Minimum projected closing cash is ₹3.04L in M4, after which the model recovers.</div>
+<div class="insight warn"><strong>Pilot revenue materially misses plan</strong>₹3.82L collected versus ₹7.72L planned over three months, a 50.6% shortfall.</div>
+<div class="insight warn"><strong>Acquisition cost is running high</strong>Actual all-in CAC is ₹2,754 versus planned ₹2,425; the gap is ₹329 per acquired customer.</div>
+</div></div>
+<div class="card"><h3>Plan vs actual · first 3 months</h3><table><thead><tr><th>Metric</th><th class="num">Plan</th><th class="num">Actual</th><th class="num">Variance</th></tr></thead><tbody>
+<tr><td>New customers</td><td class="num">72</td><td class="num">46</td><td class="num"><span class="pill red">−36.1%</span></td></tr>
+<tr><td>Revenue collected</td><td class="num">₹7,72,160</td><td class="num">₹3,81,580</td><td class="num"><span class="pill red">−50.6%</span></td></tr>
+<tr><td>All-in CAC</td><td class="num">₹2,425</td><td class="num">₹2,754</td><td class="num"><span class="pill red">+13.6%</span></td></tr>
+<tr><td>Active customers at M3</td><td class="num">65</td><td class="num">39</td><td class="num"><span class="pill red">−40.0%</span></td></tr>
+</tbody></table><p class="small">The pilot comparison uses the workbook’s Pilot_vs_Plan sheet. The 12-month model assumes the planned acquisition ramp; it should not be mistaken for a reforecast using pilot underperformance.</p></div>
+</div>
+<h2 class="section-title">2 · Customer mix, retention and churn</h2>
+<div class="filters"><label class="small" for="segmentFilter">Segment view</label><select id="segmentFilter"><option value="all">All segments</option></select><label class="small" for="areaFilter">Area view</label><select id="areaFilter"><option value="all">All areas</option></select></div>
+<div class="grid2">
+<div class="card chart"><h3>Customer mix by subscription plan</h3><div id="planChart" class="plot"></div></div>
+<div class="card chart"><h3>Churn by acquisition channel</h3><div id="channelChurnChart" class="plot"></div></div>
+<div class="card chart"><h3>Customers and churn by segment</h3><div id="segmentChart" class="plot"></div></div>
+<div class="card chart"><h3>Customer outcomes by Pune area</h3><div id="areaChart" class="plot"></div></div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="card"><h3>Churn reasons</h3><div id="churnChart" class="plot"></div><p class="small">Recorded churn reasons in the pilot cohort: repetitive menu (3), portion too small (2), relocation/travel (2). Only seven churn cases exist, so interpret proportions cautiously.</p></div>
+<div class="card"><h3>Retention interpretation</h3><div class="insights" style="margin-top:12px">
+<div class="insight warn"><strong>Baner shows a high churn signal</strong>4 of 8 customers churned (50%). Check service quality, delivery economics and whether this cohort had a distinct onboarding experience.</div>
+<div class="insight"><strong>Working professionals are the largest cohort</strong>28 of 46 customers (61%) and ₹2.29L revenue. They are the primary customer base to retain.</div>
+<div class="insight"><strong>Pro plan has strongest observed retention</strong>4 customers and zero churn; the sample is too small to conclude that Pro is inherently more retentive.</div>
+<div class="insight warn"><strong>Referral churn is worth investigating</strong>2 of 7 referral customers churned (28.6%), the highest channel rate in the summary table.</div>
+</div></div>
+</div>
+<h2 class="section-title">3 · Customer experience and voice of customer</h2>
+<div class="grid2">
+<div class="card chart"><h3>Average customer ratings (1–5)</h3><div id="ratingsChart" class="plot"></div></div>
+<div class="card chart"><h3>NPS distribution</h3><div id="npsChart" class="plot"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>What customers are telling FitMeal</h3><div class="insights" style="margin-top:12px">
+<div class="insight warn"><strong>Menu variety is the weakest-rated dimension (3.0/5)</strong>Comments mention a 7-day loop and repeated dishes. This aligns with repetitive menu being the most common recorded churn reason.</div>
+<div class="insight warn"><strong>Value for money is weak (3.13/5)</strong>Customers compare the offer with local tiffin services and request customization. Clarify the value through macro transparency, portion consistency and goal-based plans.</div>
+<div class="insight"><strong>Delivery scores 3.73/5</strong>Delivery is not the lowest average rating, but late lunch arrivals are explicitly mentioned. Track on-time rate by delivery zone and time slot.</div>
+<div class="insight"><strong>Portion rating is 3.47/5</strong>Several comments mention dinner portions and low rice/roti quantity. Standardize portions and communicate meal-level nutrition/portion specifications.</div>
+</div><p class="small">NPS = % Promoters (9–10) minus % Detractors (0–6). Survey sample: 30 responses, not necessarily representative of all 46 customers.</p></div>
+<h2 class="section-title">4 · Acquisition channel effectiveness</h2>
+<div class="grid2">
+<div class="card chart"><h3>Acquired customers by channel</h3><div id="channelCustomersChart" class="plot"></div></div>
+<div class="card chart"><h3>Channel spend vs paying customers</h3><div id="channelSpendChart" class="plot"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Channel performance table</h3><div style="overflow-x:auto"><table id="channelTable"><thead><tr><th>Channel</th><th class="num">Customers</th><th class="num">Spend</th><th class="num">CAC*</th><th class="num">Churn</th><th>Readout</th></tr></thead><tbody></tbody></table></div><p class="small">*CAC here is spend divided by paying customers aggregated across the three pilot months. Some channel rows have very small counts; impressions/clicks are not tracked for offline/referral/organic channels.</p></div>
+<h2 class="section-title">5 · Menu and product performance</h2>
+<div class="grid2">
+<div class="card"><h3>Most ordered meals</h3><div style="overflow-x:auto"><table id="menuTopTable"><thead><tr><th>Meal</th><th class="num">Orders</th><th class="num">Rating</th><th class="num">Protein</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card"><h3>Lowest-rated meals</h3><div style="overflow-x:auto"><table id="menuLowTable"><thead><tr><th>Meal</th><th class="num">Orders</th><th class="num">Rating</th><th class="num">Food cost</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+<div class="insights" style="margin-top:14px">
+<div class="insight"><strong>High demand does not always mean high rating</strong>Rajma-quinoa bowl is the most ordered meal (253 orders) but has a 3.8 rating. Validate whether it is a price/availability winner or a genuine customer favourite.</div>
+<div class="insight"><strong>Potential hero dishes</strong>Lemon-herb chicken with roasted veg (4.5; 248 orders) and grilled fish with sautéed vegetables (4.2; 258 orders) combine strong demand with good ratings.</div>
+</div>
+<h2 class="section-title">6 · CEO action plan: next 30 days</h2>
+<div class="grid3">
+<div class="card"><span class="pill red">Priority 1 · Product</span><h3 style="margin-top:10px">Fix menu fatigue</h3><p class="small">Build a 3–4 week rotating menu with regional options. Retire or reformulate low-rated dishes; test changes with a small subscriber cohort.</p><strong>Measure:</strong><p class="small">Variety rating ≥4.0; repeat-order rate; menu-related complaints.</p></div>
+<div class="card"><span class="pill red">Priority 2 · Experience</span><h3 style="margin-top:10px">Fix portion-value gap</h3><p class="small">Audit actual serving weights against recipe cards. Offer clear portion tiers and make macro/ingredient value visible at purchase.</p><strong>Measure:</strong><p class="small">Portion and value ratings ≥4.0; portion-related churn.</p></div>
+<div class="card"><span class="pill">Priority 3 · Growth</span><h3 style="margin-top:10px">Improve CAC efficiency</h3><p class="small">Test lower-cost WhatsApp/organic, gym and referral acquisition with trackable codes. Reassess paid campaign spend and conversion quality weekly.</p><strong>Measure:</strong><p class="small">All-in CAC ≤₹2,425 plan; 30-day renewal; channel-level contribution.</p></div>
+<div class="card"><span class="pill">Priority 4 · Operations</span><h3 style="margin-top:10px">Zone-level service audit</h3><p class="small">Investigate Baner churn and late lunch feedback. Record dispatch time, arrival time, route, food condition and customer complaint by order.</p><strong>Measure:</strong><p class="small">On-time delivery ≥95%; area-level churn; complaint resolution time.</p></div>
+<div class="card"><span class="pill">Priority 5 · Pricing</span><h3 style="margin-top:10px">Make value visible</h3><p class="small">Compare like-for-like meal value rather than competing only on price with local tiffins. Test customization as a paid tier or add-on before broad rollout.</p><strong>Measure:</strong><p class="small">Value rating, conversion by plan, average revenue per customer.</p></div>
+<div class="card"><span class="pill">Priority 6 · Data</span><h3 style="margin-top:10px">Upgrade the KPI system</h3><p class="small">Capture meal-level ratings, delivery timestamps, reason codes, promo cohort and customer-level contribution margin in one source of truth.</p><strong>Measure:</strong><p class="small">≥80% feedback capture; complete order-level operational data.</p></div>
+</div>
+<h2 class="section-title">7 · Financial assumptions and risk notes</h2>
+<div class="grid2">
+<div class="card"><h3>Forecast model assumptions</h3><table>
+<tr><td>Seed capital</td><td class="num">₹10,00,000</td></tr>
+<tr><td>Set-up cost</td><td class="num">₹3,00,000</td></tr>
+<tr><td>Opening operating cash</td><td class="num">₹7,00,000</td></tr>
+<tr><td>Monthly churn assumption</td><td class="num">12%</td></tr>
+<tr><td>Blended CAC assumption</td><td class="num">₹1,800</td></tr>
+<tr><td>Contribution margin forecast</td><td class="num">42.3%</td></tr>
+<tr><td>Year 1 forecast revenue</td><td class="num">₹1.158 Cr</td></tr>
+<tr><td>Year 1 forecast EBITDA</td><td class="num">₹14.55L</td></tr>
+<tr><td>Year-end forecast closing cash</td><td class="num">₹21.55L</td></tr>
+</table></div>
+<div class="card"><h3>Important model limitations</h3><ul class="small" style="padding-left:18px;line-height:1.8">
+<li>Workbook describes itself as synthetic and illustrative, not real company performance.</li>
+<li>Forecast assumes planned acquisition volumes, while pilot actual customer acquisition is 36.1% below plan.</li>
+<li>Forecast revenue is treated as prepaid cash; no working-capital timing is modelled.</li>
+<li>No GST, income tax, depreciation or financing costs are modelled.</li>
+<li>Market size and competitor benchmarks are illustrative and must be verified with primary research.</li>
+<li>Pilot survey is only 30 responses; churn analysis has only 7 churned customers.</li>
+<li>One workbook sheet has an inconsistent extension: file is Excel-formatted although named .csv.</li>
+</ul></div></div>
+<footer>Prepared from the uploaded FitMeal Startup C workbook. Currency: INR. Percentages and ratios are calculated from workbook data. Use the charts and filters as a decision-support view, not as audited financial statements.</footer>
+</main>
+<script>
+const D = {"months": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12"], "plan": {"Revenue": [121600.0, 255360.0, 395200.0, 541120.0, 693120.0, 851200.0, 1015360.0, 1185600.0, 1361920.0000000002, 1538240.0, 1720640.0, 1903040.0], "Contribution": [51385.600000000006, 107909.75999999998, 167003.19999999998, 228665.91999999993, 292897.92, 359699.19999999995, 429069.76, 501009.6, 575518.7200000001, 650027.84, 727106.2399999999, 804184.6399999999], "EBITDA": [-175614.4, -126290.24000000002, -74396.80000000002, -19934.080000000075, 37097.919999999984, 81699.19999999995, 143869.76, 193609.59999999998, 260918.7200000001, 313227.83999999997, 383106.2399999999, 437984.6399999999], "Closing cash": [524385.6, 398095.36, 323698.55999999994, 303764.47999999986, 340862.39999999985, 422561.5999999998, 566431.3599999999, 760040.9599999998, 1020959.6799999999, 1334187.52, 1717293.7599999998, 2155278.3999999994], "Active customers": [20.0, 42.0, 65.0, 89.0, 114.0, 140.0, 167.0, 195.0, 224.0, 253.0, 283.0, 313.0], "Meals delivered": [640.0, 1344.0, 2080.0, 2848.0, 3648.0, 4480.0, 5344.0, 6240.0, 7168.000000000001, 8096.0, 9056.0, 10016.0]}, "pilot": {"months": ["M1", "M2", "M3"], "new_plan": [20, 24, 28], "new_actual": [14, 15, 17], "revenue_plan": [121600, 255360, 395200], "revenue_actual": [75640, 106000, 199940]}, "byPlan": [{"Plan": "Lite", "Customers": 28, "Churned": 4, "Churn_Rate": 0.14285714285714285, "Revenue": 177460}, {"Plan": "Balance", "Customers": 14, "Churned": 3, "Churn_Rate": 0.21428571428571427, "Revenue": 146160}, {"Plan": "Pro", "Customers": 4, "Churned": 0, "Churn_Rate": 0.0, "Revenue": 57960}], "byChannel": [{"Channel": "Instagram Ads", "Customers": 12, "Churned": 1, "Churn_Rate": 0.08333333333333333, "Revenue": 91860}, {"Channel": "Google Search", "Customers": 6, "Churned": 1, "Churn_Rate": 0.16666666666666666, "Revenue": 51780}, {"Channel": "Gym Partnership", "Customers": 6, "Churned": 1, "Churn_Rate": 0.16666666666666666, "Revenue": 74520}, {"Channel": "Corporate Tie-up", "Customers": 4, "Churned": 1, "Churn_Rate": 0.25, "Revenue": 21660}, {"Channel": "Referral", "Customers": 7, "Churned": 2, "Churn_Rate": 0.2857142857142857, "Revenue": 60400}, {"Channel": "WhatsApp / Organic", "Customers": 11, "Churned": 1, "Churn_Rate": 0.09090909090909091, "Revenue": 81360}], "byArea": [{"Area": "Baner", "Customers": 8, "Churned": 4, "Churn_Rate": 0.5, "Revenue": 56920}, {"Area": "Aundh", "Customers": 2, "Churned": 0, "Churn_Rate": 0.0, "Revenue": 17480}, {"Area": "Kothrud", "Customers": 5, "Churned": 0, "Churn_Rate": 0.0, "Revenue": 66260}, {"Area": "Koregaon Park", "Customers": 1, "Churned": 0, "Churn_Rate": 0.0, "Revenue": 7600}, {"Area": "Viman Nagar", "Customers": 6, "Churned": 0, "Churn_Rate": 0.0, "Revenue": 40720}, {"Area": "Kharadi", "Customers": 7, "Churned": 0, "Churn_Rate": 0.0, "Revenue": 58500}, {"Area": "Wakad", "Customers": 8, "Churned": 1, "Churn_Rate": 0.125, "Revenue": 58900}, {"Area": "Hinjewadi", "Customers": 6, "Churned": 1, "Churn_Rate": 0.16666666666666666, "Revenue": 53160}, {"Area": "Magarpatta", "Customers": 2, "Churned": 1, "Churn_Rate": 0.5, "Revenue": 14440}, {"Area": "Hadapsar", "Customers": 1, "Churned": 0, "Churn_Rate": 0.0, "Revenue": 7600}], "bySegment": [{"Segment": "Working professional", "Customers": 28, "Churned": 5, "Churn_Rate": 0.17857142857142858, "Revenue": 228760}, {"Segment": "Gym / fitness enthusiast", "Customers": 9, "Churned": 1, "Churn_Rate": 0.1111111111111111, "Revenue": 91280}, {"Segment": "Weight-loss seeker", "Customers": 6, "Churned": 1, "Churn_Rate": 0.16666666666666666, "Revenue": 44040}, {"Segment": "Senior / health condition", "Customers": 3, "Churned": 0, "Churn_Rate": 0.0, "Revenue": 17500}], "churnReasons": [{"Reason": "Late / inconsistent delivery", "Customers": 0, "Share": 0.0}, {"Reason": "Too expensive for value", "Customers": 0, "Share": 0.0}, {"Reason": "Portion too small", "Customers": 2, "Share": 0.2857142857142857}, {"Reason": "Taste not to my liking", "Customers": 0, "Share": 0.0}, {"Reason": "Relocated / travelling", "Customers": 2, "Share": 0.2857142857142857}, {"Reason": "Switched to home cooking", "Customers": 0, "Share": 0.0}, {"Reason": "Switched to competitor", "Customers": 0, "Share": 0.0}], "feedback": {"ratings": {"Taste (1-5)": 3.7, "Portion (1-5)": 3.466666666666667, "Variety (1-5)": 3.0, "Delivery (1-5)": 3.7333333333333334, "Value (1-5)": 3.1333333333333333}, "npsCategories": {"Passive": 17, "Detractor": 11, "Promoter": 2}}, "menuTop": [{"Meal": "Grilled fish with sautéed vegetables", "Times_Ordered (pilot)": 258, "Avg_Rating (1-5)": 4.2, "Food_Cost (₹)": 120, "Protein (g)": 38}, {"Meal": "Mushroom-paneer lettuce wraps", "Times_Ordered (pilot)": 255, "Avg_Rating (1-5)": 4.1, "Food_Cost (₹)": 84, "Protein (g)": 25}, {"Meal": "Rajma-quinoa bowl", "Times_Ordered (pilot)": 253, "Avg_Rating (1-5)": 3.8, "Food_Cost (₹)": 64, "Protein (g)": 22}, {"Meal": "Lemon-herb chicken with roasted veg", "Times_Ordered (pilot)": 248, "Avg_Rating (1-5)": 4.5, "Food_Cost (₹)": 95, "Protein (g)": 44}, {"Meal": "Dal palak with brown rice", "Times_Ordered (pilot)": 244, "Avg_Rating (1-5)": 3.7, "Food_Cost (₹)": 48, "Protein (g)": 18}, {"Meal": "Greek yogurt chicken bowl", "Times_Ordered (pilot)": 243, "Avg_Rating (1-5)": 4.3, "Food_Cost (₹)": 98, "Protein (g)": 46}, {"Meal": "Soya chunk pulao", "Times_Ordered (pilot)": 242, "Avg_Rating (1-5)": 3.7, "Food_Cost (₹)": 52, "Protein (g)": 30}, {"Meal": "Paneer bhurji wrap (whole wheat)", "Times_Ordered (pilot)": 226, "Avg_Rating (1-5)": 4.0, "Food_Cost (₹)": 70, "Protein (g)": 27}], "menuLow": [{"Meal": "Oats vegetable upma", "Times_Ordered (pilot)": 184, "Avg_Rating (1-5)": 3.4, "Food_Cost (₹)": 32, "Protein (g)": 12}, {"Meal": "Sprouts poha", "Times_Ordered (pilot)": 51, "Avg_Rating (1-5)": 3.5, "Food_Cost (₹)": 35, "Protein (g)": 14}, {"Meal": "Vegetable-dalia khichdi", "Times_Ordered (pilot)": 167, "Avg_Rating (1-5)": 3.5, "Food_Cost (₹)": 36, "Protein (g)": 13}, {"Meal": "Tofu stir-fry with brown rice", "Times_Ordered (pilot)": 171, "Avg_Rating (1-5)": 3.6, "Food_Cost (₹)": 66, "Protein (g)": 24}, {"Meal": "Masoor dal with bajra roti", "Times_Ordered (pilot)": 126, "Avg_Rating (1-5)": 3.6, "Food_Cost (₹)": 46, "Protein (g)": 20}], "channels": [{"Channel": "Corporate Tie-up", "Spend": 15000.0, "Paying": 4.0, "CAC": 3750.0}, {"Channel": "Google Search", "Spend": 26097.0, "Paying": 6.0, "CAC": 4349.5}, {"Channel": "Gym Partnership", "Spend": 18000.0, "Paying": 6.0, "CAC": 3000.0}, {"Channel": "Instagram Ads", "Spend": 52569.0, "Paying": 12.0, "CAC": 4380.75}, {"Channel": "Referral", "Spend": 9000.0, "Paying": 7.0, "CAC": 1285.7142857142858}, {"Channel": "WhatsApp / Organic", "Spend": 6000.0, "Paying": 11.0, "CAC": 545.4545454545455}]};
+const fmtINR = v => '₹'+Math.round(v).toLocaleString('en-IN');
+const pct = v => (v*100).toFixed(1)+'%';
+const base = {paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',margin:{l:52,r:20,t:10,b:55},font:{family:'Inter,Arial',size:11,color:'#344054'},legend:{orientation:'h',y:-0.25},xaxis:{gridcolor:'#eef0f2',zerolinecolor:'#eef0f2'},yaxis:{gridcolor:'#eef0f2',zerolinecolor:'#eef0f2'},hovermode:'x unified'};
+function plot(id,data,layout={}){Plotly.newPlot(id,data,{...base,...layout},{responsive:true,displayModeBar:false});}
+plot('customersChart',[{x:D.pilot.months,y:D.pilot.new_plan,name:'Plan',type:'bar',marker:{color:'#b8c5d1'}},{x:D.pilot.months,y:D.pilot.new_actual,name:'Actual',type:'bar',marker:{color:'#167a63'}}],{barmode:'group',yaxis:{title:'Customers',gridcolor:'#eef0f2'}});
+plot('revenueChart',[{x:D.pilot.months,y:D.pilot.revenue_plan,name:'Plan',type:'bar',marker:{color:'#b8c5d1'},hovertemplate:'%{x}: ₹%{y:,.0f}<extra>Plan</extra>'},{x:D.pilot.months,y:D.pilot.revenue_actual,name:'Actual',type:'bar',marker:{color:'#167a63'},hovertemplate:'%{x}: ₹%{y:,.0f}<extra>Actual</extra>'}],{barmode:'group',yaxis:{title:'INR',tickformat:'~s',gridcolor:'#eef0f2'}});
+plot('financialChart',[{x:D.months,y:D.plan.Revenue.map(v=>v/100000),name:'Revenue',type:'scatter',mode:'lines+markers',line:{color:'#167a63',width:3}},{x:D.months,y:D.plan.EBITDA.map(v=>v/100000),name:'EBITDA',type:'scatter',mode:'lines+markers',line:{color:'#c18a35',width:3}}],{yaxis:{title:'₹ lakh',gridcolor:'#eef0f2'}});
+plot('cashChart',[{x:D.months,y:D.plan['Closing cash'].map(v=>v/100000),name:'Closing cash (₹L)',type:'scatter',mode:'lines+markers',line:{color:'#167a63',width:3},yaxis:'y'},{x:D.months,y:D.plan['Active customers'],name:'Active customers',type:'scatter',mode:'lines+markers',line:{color:'#5576a8',width:3},yaxis:'y2'}],{yaxis:{title:'Cash ₹L',gridcolor:'#eef0f2'},yaxis2:{title:'Customers',overlaying:'y',side:'right',showgrid:false}});
+const plan=D.byPlan;
+plot('planChart',[{labels:plan.map(x=>x.Plan),values:plan.map(x=>x.Customers),type:'pie',hole:.55,textinfo:'label+percent',marker:{colors:['#167a63','#5576a8','#c18a35']}}],{showlegend:false,margin:{l:10,r:10,t:10,b:10}});
+plot('channelChurnChart',[{x:D.byChannel.map(x=>x.Channel),y:D.byChannel.map(x=>x.Churn_Rate*100),type:'bar',marker:{color:'#5576a8'},text:D.byChannel.map(x=>pct(x.Churn_Rate)),textposition:'outside'}],{yaxis:{title:'Churn %',ticksuffix:'%',gridcolor:'#eef0f2'},xaxis:{tickangle:-25,gridcolor:'#eef0f2'}});
+function fillFilters(){
+ const s=document.getElementById('segmentFilter'), a=document.getElementById('areaFilter');
+ D.bySegment.forEach(x=>s.add(new Option(x.Segment,x.Segment)));
+ D.byArea.forEach(x=>a.add(new Option(x.Area,x.Area)));
+}
+function drawSegmentArea(){
+ const sv=document.getElementById('segmentFilter').value,av=document.getElementById('areaFilter').value;
+ const seg=D.bySegment.filter(x=>sv==='all'||x.Segment===sv);
+ const area=D.byArea.filter(x=>av==='all'||x.Area===av);
+ plot('segmentChart',[{x:seg.map(x=>x.Segment),y:seg.map(x=>x.Customers),name:'Customers',type:'bar',marker:{color:'#5576a8'}},{x:seg.map(x=>x.Segment),y:seg.map(x=>x.Churned),name:'Churned',type:'bar',marker:{color:'#c45b52'}}],{barmode:'group',xaxis:{tickangle:-20,gridcolor:'#eef0f2'},yaxis:{title:'People',gridcolor:'#eef0f2'}});
+ plot('areaChart',[{x:area.map(x=>x.Area),y:area.map(x=>x.Customers),name:'Customers',type:'bar',marker:{color:'#167a63'}},{x:area.map(x=>x.Area),y:area.map(x=>x.Churned),name:'Churned',type:'bar',marker:{color:'#c45b52'}}],{barmode:'group',xaxis:{tickangle:-30,gridcolor:'#eef0f2'},yaxis:{title:'People',gridcolor:'#eef0f2'}});
+}
+fillFilters();drawSegmentArea();
+document.getElementById('segmentFilter').addEventListener('change',drawSegmentArea);
+document.getElementById('areaFilter').addEventListener('change',drawSegmentArea);
+plot('churnChart',[{labels:D.churnReasons.map(x=>x.Reason),values:D.churnReasons.map(x=>x.Customers),type:'pie',hole:.45,textinfo:'label+value',marker:{colors:['#167a63','#5576a8','#c18a35','#c45b52']}}],{showlegend:false,margin:{l:10,r:10,t:10,b:10}});
+const r=D.feedback.ratings;
+plot('ratingsChart',[{x:Object.keys(r).map(k=>k.replace(' (1-5)','')),y:Object.values(r),type:'bar',marker:{color:['#167a63','#5576a8','#c18a35','#7895bd','#c45b52']},text:Object.values(r).map(v=>v.toFixed(2)),textposition:'outside'}],{yaxis:{range:[0,5],title:'Average rating / 5',gridcolor:'#eef0f2'},xaxis:{tickangle:-20,gridcolor:'#eef0f2'}});
+const nc=D.feedback.npsCategories;
+plot('npsChart',[{labels:Object.keys(nc),values:Object.values(nc),type:'pie',hole:.5,textinfo:'label+value',marker:{colors:['#167a63','#c18a35','#c45b52']}}],{showlegend:false,margin:{l:10,r:10,t:10,b:10}});
+plot('channelCustomersChart',[{x:D.byChannel.map(x=>x.Channel),y:D.byChannel.map(x=>x.Customers),type:'bar',marker:{color:'#167a63'},text:D.byChannel.map(x=>x.Customers),textposition:'outside'}],{xaxis:{tickangle:-25,gridcolor:'#eef0f2'},yaxis:{title:'Paying customers',gridcolor:'#eef0f2'}});
+plot('channelSpendChart',[{x:D.channels.map(x=>x.Channel),y:D.channels.map(x=>x.Spend),name:'Spend',type:'bar',marker:{color:'#b8c5d1'},yaxis:'y'},{x:D.channels.map(x=>x.Channel),y:D.channels.map(x=>x.Paying),name:'Paying customers',type:'scatter',mode:'lines+markers',line:{color:'#167a63',width:3},yaxis:'y2'}],{xaxis:{tickangle:-25,gridcolor:'#eef0f2'},yaxis:{title:'Spend ₹',gridcolor:'#eef0f2'},yaxis2:{title:'Paying customers',overlaying:'y',side:'right',showgrid:false}});
+const tbody=document.querySelector('#channelTable tbody');
+D.byChannel.forEach(x=>{const tr=document.createElement('tr');const ca=D.channels.find(y=>y.Channel===x.Channel);const cac=ca?fmtINR(ca.CAC):'—';let note=x.Churn_Rate>=.25?'Investigate churn':(x.Churn_Rate<=.10?'Retention signal':'Monitor');tr.innerHTML=`<td>${x.Channel}</td><td class="num">${x.Customers}</td><td class="num">${fmtINR(ca?ca.Spend:0)}</td><td class="num">${cac}</td><td class="num">${pct(x.Churn_Rate)}</td><td>${note}</td>`;tbody.appendChild(tr);});
+function tableRows(id,arr,low=false){const tb=document.querySelector('#'+id+' tbody');arr.forEach(x=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${x.Meal}</td><td class="num">${x['Times_Ordered (pilot)']}</td><td class="num">${Number(x['Avg_Rating (1-5)']).toFixed(1)}</td><td class="num">${low?fmtINR(x['Food_Cost (₹)']):x['Protein (g)']+'g'}</td>`;tb.appendChild(tr);});}
+tableRows('menuTopTable',D.menuTop);tableRows('menuLowTable',D.menuLow,true);
+</script></body></html>
